@@ -1,27 +1,32 @@
-export type Audience = 'Todos' | 'Mujer' | 'Hombre' | 'Niños';
+export type CategoryId = 'patente' | 'genericos' | 'curacion' | 'cuidado';
 
-export type Product = {
-  id: string;
+export interface Category {
+  id: CategoryId;
   name: string;
   description: string;
+  art: 'tablet' | 'capsule' | 'box' | 'bottle' | 'kit' | 'gel' | 'soap' | 'sachet';
+  tint: string;
+}
+
+export interface Product {
+  id: number;
+  name: string;
+  brand: string;
+  description: string;
+  details: string;
   price: number;
-  image_url: string;
-  category: string;
-  audience: Exclude<Audience, 'Todos'>;
+  category: CategoryId;
+  stock: number;
+  requiresPrescription: boolean;
+  bestSeller: boolean;
   featured: boolean;
-};
+  promoLabel?: string;
+  promoPrice?: number;
+  art: string;
+  tint: string;
+}
 
-export type CartItem = Product & { quantity: number };
-
-export type SessionUser = {
-  id: string;
-  email: string;
-};
-
-export type CheckoutDetails = {
-  shippingName: string;
-  shippingAddress: string;
-  shippingCity: string;
-  shippingPostalCode: string;
-  shippingPhone: string;
-};
+export interface CartItem {
+  product: Product;
+  quantity: number;
+}
